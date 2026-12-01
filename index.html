@@ -292,13 +292,17 @@
 
       <div class="waitlist-box">
         <div class="price-tag">$19 <span style="font-size: 0.9rem; font-weight: 400; color: var(--muted); text-decoration: line-through;">$29</span></div>
-        <div class="price-sub">One-time payment • Early-bird waitlist</div>
-        <form id="waitlistForm">
-          <label for="waitlistEmail">Get notified + 35% launch discount:</label>
-          <input type="email" id="waitlistEmail" required placeholder="you@example.com" style="margin-bottom: 10px;" />
-          <button class="btn" type="submit" style="width: 100%;">Reserve Early-Bird Access</button>
-        </form>
-        <div class="status-msg" id="waitlistMsg"></div>
+        <div class="price-sub">One-time payment • Early-bird waitlist (35% off)</div>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;">
+          Join the early-bird list in 10 seconds — no payment details required today.
+        </p>
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSfx_gFIMO9V4jXO6-09ZH7zcV8vXjE3103rjyLTnEPWCy9cUw/viewform"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn"
+          style="width: 100%; text-decoration: none;"
+        >Reserve Early-Bird Access →</a>
       </div>
     </section>
   </div>
@@ -413,19 +417,6 @@
       });
     });
 
-    // Waitlist capture (stores locally; replace action with Tally/Formspree/Google Form URL when deploying)
-    document.getElementById("waitlistForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const email = document.getElementById("waitlistEmail").value.trim();
-      if (!email) return;
-      const saved = JSON.parse(localStorage.getItem("zerosub_waitlist") || "[]");
-      if (!saved.includes(email)) saved.push(email);
-      localStorage.setItem("zerosub_waitlist", JSON.stringify(saved));
-      const msg = document.getElementById("waitlistMsg");
-      msg.style.display = "block";
-      msg.textContent = `Reserved for ${email}! (Note: Connect Formspree/Tally endpoint before live deploy.)`;
-      e.target.reset();
-    });
   </script>
 </body>
 </html>
