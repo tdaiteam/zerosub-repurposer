@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroSub Repurposer — 1-to-4 Content Engine (No Subscription)</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --surface-2: #1a2130;
+      --border: #263044;
+      --text: #e6edf7;
+      --muted: #93a1b8;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .hero { margin-bottom: 28px; }
+    .hero h1 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.2; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 700px; font-size: 1.02rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card h2 { font-size: 1rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    textarea, select, input[type="text"], input[type="email"] {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    textarea:focus, select:focus, input:focus { border-color: var(--accent); }
+    textarea { min-height: 170px; resize: vertical; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: translateY(1px); }
+    .btn-ghost {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: #212a3d; }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .outputs { display: grid; gap: 14px; }
+    .output-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .platform-tag { font-weight: 600; font-size: 0.88rem; display: flex; align-items: center; gap: 8px; }
+    .char-count { font-size: 0.75rem; color: var(--muted); }
+    .char-ok { color: var(--green); }
+    .char-warn { color: var(--amber); }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: #d6e0f0;
+      line-height: 1.5;
+    }
+
+    .pro-banner {
+      margin-top: 36px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .pro-banner { grid-template-columns: 1fr; } }
+    .pro-list { list-style: none; margin: 14px 0 0; display: grid; gap: 8px; font-size: 0.92rem; color: #d6e0f0; }
+    .pro-list li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+    .waitlist-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .price-tag { font-size: 1.6rem; font-weight: 800; }
+    .price-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    .status-msg { margin-top: 10px; font-size: 0.85rem; color: var(--green); display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span>⚡ ZeroSub Repurposer</span>
+        <span class="badge">100% Local &amp; Free</span>
+      </div>
+      <a href="#pro-kit" class="btn btn-ghost">Get Pro CLI Kit ($19 One-Time) →</a>
+    </header>
+
+    <section class="hero">
+      <h1>Turn 1 Rough Idea into 4 Platform-Ready Posts — Without Paying $49/mo.</h1>
+      <p>
+        Built for solo creators tired of SaaS subscription fatigue. Everything runs locally in your browser.
+        Paste a note below and get formatted drafts for <strong>X</strong>, <strong>Threads</strong>,
+        <strong>Substack</strong>, and <strong>YouTube Shorts</strong>.
+      </p>
+    </section>
+
+    <div class="grid">
+      <!-- Input Panel -->
+      <div class="card">
+        <h2>
+          <span>1. Raw Idea / Note</span>
+          <button class="btn btn-ghost" id="sampleBtn" type="button">Load Example</button>
+        </h2>
+        <label for="rawInput">Paste your rough thought, lesson, or product update:</label>
+        <textarea id="rawInput" placeholder="e.g. Most creators quit because they write from scratch for every platform. Build one core insight, then adapt the hook for X, Threads, Substack, and Shorts..."></textarea>
+
+        <div class="row">
+          <div>
+            <label for="angleSelect">Hook Angle</label>
+            <select id="angleSelect">
+              <option value="contrarian">Contrarian (Stop doing X)</option>
+              <option value="howto">Actionable How-To</option>
+              <option value="build">Build-in-Public Update</option>
+              <option value="story">Mini Case Study</option>
+            </select>
+          </div>
+          <div>
+            <label for="ctaInput">Your Link / CTA (Optional)</label>
+            <input type="text" id="ctaInput" placeholder="e.g. Grab the free kit in bio" />
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; gap: 10px;">
+          <button class="btn" id="generateBtn" type="button" style="flex: 1;">⚡ Generate 4 Platform Drafts</button>
+        </div>
+
+        <div class="metrics" id="metricsBar">
+          <span class="metric-pill">Words: <strong id="wordCount">0</strong></span>
+          <span class="metric-pill">Read time: <strong id="readTime">0s</strong></span>
+          <span class="metric-pill">Hook strength: <strong id="hookScore">—</strong></span>
+        </div>
+      </div>
+
+      <!-- Output Panel -->
+      <div class="card">
+        <h2><span>2. Ready-to-Post Drafts</span></h2>
+        <div class="outputs">
+          <div class="output-box">
+            <div class="output-header">
+              <span class="platform-tag">𝕏 X (Twitter) <span class="char-count" id="xCount">0 / 280</span></span>
+              <button class="btn btn-ghost copy-btn" data-target="outX">Copy</button>
+            </div>
+            <pre id="outX">Your X post will appear here...</pre>
+          </div>
+
+          <div class="output-box">
+            <div class="output-header">
+              <span class="platform-tag">🧵 Threads <span class="char-count" id="threadsCount">0 / 500</span></span>
+              <button class="btn btn-ghost copy-btn" data-target="outThreads">Copy</button>
+            </div>
+            <pre id="outThreads">Your Threads post will appear here...</pre>
+          </div>
+
+          <div class="output-box">
+            <div class="output-header">
+              <span class="platform-tag">✉️ Substack Note / Intro</span>
+              <button class="btn btn-ghost copy-btn" data-target="outSubstack">Copy</button>
+            </div>
+            <pre id="outSubstack">Your Substack draft will appear here...</pre>
+          </div>
+
+          <div class="output-box">
+            <div class="output-header">
+              <span class="platform-tag">🎬 YouTube Shorts (45s Script)</span>
+              <button class="btn btn-ghost copy-btn" data-target="outShorts">Copy</button>
+            </div>
+            <pre id="outShorts">Your Shorts script will appear here...</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pro Kit / Waitlist Section -->
+    <section class="pro-banner" id="pro-kit">
+      <div>
+        <span class="badge">No Monthly Fees Ever</span>
+        <h2 style="font-size: 1.6rem; margin-top: 10px;">ZeroSub Creator Pro Kit (Offline CLI + 50 Hook Frameworks)</h2>
+        <p style="color: var(--muted); margin-top: 6px;">
+          Want to batch-process 30 Markdown notes into a full month of scheduled posts in 10 seconds?
+        </p>
+        <ul class="pro-list">
+          <li>Python Batch Repurposer CLI (Markdown → X, Threads, Substack, Shorts)</li>
+          <li>50+ Proven High-CTR Hook &amp; Thread Templates (JSON + Markdown)</li>
+          <li>30-Day Multi-Platform Launch &amp; Monetization Playbook</li>
+          <li>100% Local Execution — zero API lock-in, lifetime updates</li>
+        </ul>
+      </div>
+
+      <div class="waitlist-box">
+        <div class="price-tag">$19 <span style="font-size: 0.9rem; font-weight: 400; color: var(--muted); text-decoration: line-through;">$29</span></div>
+        <div class="price-sub">One-time payment • Early-bird waitlist</div>
+        <form id="waitlistForm">
+          <label for="waitlistEmail">Get notified + 35% launch discount:</label>
+          <input type="email" id="waitlistEmail" required placeholder="you@example.com" style="margin-bottom: 10px;" />
+          <button class="btn" type="submit" style="width: 100%;">Reserve Early-Bird Access</button>
+        </form>
+        <div class="status-msg" id="waitlistMsg"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const HOOKS = {
+      contrarian: {
+        x: "Stop paying $49/mo for content tools you barely use.",
+        threads: "Unpopular opinion: Most creators don't need another SaaS subscription.",
+        substack: "Why I ditched monthly creator subscriptions for a 1-to-4 local workflow:",
+        shorts: "[0-3s HOOK] Stop writing 4 separate posts from scratch every day."
+      },
+      howto: {
+        x: "How to turn 1 rough note into 4 platform posts in under 60 seconds:",
+        threads: "Steal this simple 1-to-4 content workflow if you're short on time:",
+        substack: "A repeatable 3-step framework to repurpose one idea across every platform:",
+        shorts: "[0-3s HOOK] Here is how 1 single idea becomes 4 pieces of content in 60 seconds."
+      },
+      build: {
+        x: "Day 1 of building a zero-subscription creator toolkit:",
+        threads: "Building in public: I got tired of $50/mo scheduling tools, so I built my own.",
+        substack: "Behind the scenes: Designing a local-first publishing engine from scratch.",
+        shorts: "[0-3s HOOK] I replaced a $49/month tool with a simple local script—here is how."
+      },
+      story: {
+        x: "I used to spend 2 hours formatting one post for 4 apps. Not anymore.",
+        threads: "Last month I realized I was spending more time reformatting posts than thinking.",
+        substack: "How simplifying my publishing stack freed up 5 hours every single week:",
+        shorts: "[0-3s HOOK] I used to waste 2 hours a day reformatting posts until I changed this."
+      }
+    };
+
+    const rawInput = document.getElementById("rawInput");
+    const angleSelect = document.getElementById("angleSelect");
+    const ctaInput = document.getElementById("ctaInput");
+
+    function splitSentences(text) {
+      return text
+        .replace(/\n+/g, " ")
+        .split(/(?<=[.!?。！？])\s+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function generate() {
+      const text = rawInput.value.trim();
+      if (!text) return;
+
+      const angle = angleSelect.value;
+      const hook = HOOKS[angle];
+      const cta = ctaInput.value.trim() || "Save this for your next post.";
+      const sentences = splitSentences(text);
+      const core = sentences[0] || text;
+      const points = sentences.slice(1, 4);
+
+      // Metrics
+      const words = text.split(/\s+/).filter(Boolean).length;
+      document.getElementById("wordCount").textContent = words;
+      document.getElementById("readTime").textContent = Math.max(5, Math.round(words * 0.35)) + "s";
+      document.getElementById("hookScore").textContent = words >= 15 && words <= 120 ? "Strong (Focused)" : "Trim or Expand";
+
+      // X
+      let xPost = `${hook.x}\n\n${core}\n\n→ ${cta}`;
+      if (xPost.length > 280) {
+        const maxCore = 280 - hook.x.length - cta.length - 12;
+        xPost = `${hook.x}\n\n${core.slice(0, Math.max(40, maxCore))}...\n\n→ ${cta}`;
+      }
+      document.getElementById("outX").textContent = xPost;
+      const xCountEl = document.getElementById("xCount");
+      xCountEl.textContent = `${xPost.length} / 280`;
+      xCountEl.className = "char-count " + (xPost.length <= 280 ? "char-ok" : "char-warn");
+
+      // Threads
+      const bulletBlock = points.length
+        ? points.map(p => `• ${p}`).join("\n")
+        : `• ${core}`;
+      const threadsPost = `${hook.threads}\n\n${bulletBlock}\n\nWhat's your take? 👇\n(${cta})`;
+      document.getElementById("outThreads").textContent = threadsPost;
+      const tCountEl = document.getElementById("threadsCount");
+      tCountEl.textContent = `${threadsPost.length} / 500`;
+      tCountEl.className = "char-count " + (threadsPost.length <= 500 ? "char-ok" : "char-warn");
+
+      // Substack
+      const subPost = `${hook.substack}\n\n${text}\n\nKey takeaway: ${core}\n\n—\n${cta}`;
+      document.getElementById("outSubstack").textContent = subPost;
+
+      // Shorts
+      const bodyLine = points.length ? points.join(" ") : core;
+      const shortsPost = `${hook.shorts}\n\n[3-30s VALUE]\n${core}\n${bodyLine}\n\n[30-45s CTA]\n${cta} — link in the pinned comment.`;
+      document.getElementById("outShorts").textContent = shortsPost;
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", generate);
+
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      rawInput.value = "Most solo creators burn out because they try to invent fresh content from scratch on 4 different platforms. Instead, write one sharp core insight per day. Adapt the opening hook for X, turn the bullets into a Threads conversation, expand the lesson for Substack, and record a 30-second screen demo for YouTube Shorts.";
+      ctaInput.value = "Try the free ZeroSub Repurposer (link in bio)";
+      generate();
+    });
+
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.target);
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = orig), 1400);
+        } catch {
+          btn.textContent = "Select & Copy";
+        }
+      });
+    });
+
+    // Waitlist capture (stores locally; replace action with Tally/Formspree/Google Form URL when deploying)
+    document.getElementById("waitlistForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("waitlistEmail").value.trim();
+      if (!email) return;
+      const saved = JSON.parse(localStorage.getItem("zerosub_waitlist") || "[]");
+      if (!saved.includes(email)) saved.push(email);
+      localStorage.setItem("zerosub_waitlist", JSON.stringify(saved));
+      const msg = document.getElementById("waitlistMsg");
+      msg.style.display = "block";
+      msg.textContent = `Reserved for ${email}! (Note: Connect Formspree/Tally endpoint before live deploy.)`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
