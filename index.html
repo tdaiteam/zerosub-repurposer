@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZeroSub Repurposer v2 — 1-to-5 Creator Engine (0 Monthly Fees)</title>
+  <title>ZeroSub Lab — 4 Free Browser Tools (Zero Watermark, Zero Subscription)</title>
   <style>
     :root {
       --bg: #090c12;
@@ -16,7 +16,6 @@
       --accent-hover: #818cf8;
       --green: #10b981;
       --amber: #f59e0b;
-      --red: #ef4444;
       --radius: 12px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,20 +24,20 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding: 24px 16px 64px;
+      padding: 20px 16px 64px;
     }
-    .container { max-width: 1180px; margin: 0 auto; }
+    .container { max-width: 1200px; margin: 0 auto; }
     header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      padding-bottom: 20px;
+      gap: 12px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
     .badge {
       font-size: 0.72rem;
       font-weight: 600;
@@ -48,17 +47,31 @@
       color: var(--green);
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
-    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .hero { margin-bottom: 24px; }
-    .hero h1 { font-size: clamp(1.65rem, 3.3vw, 2.35rem); line-height: 1.2; margin-bottom: 8px; }
-    .hero p { color: var(--muted); max-width: 760px; font-size: 0.98rem; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 20px;
-      align-items: start;
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
     }
+    .nav-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-pill:hover { border-color: var(--accent); color: var(--text); }
+    .nav-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .tool-section { display: none; }
+    .tool-section.active { display: block; }
+
+    .grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px; align-items: start; }
     @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
 
     .card {
@@ -67,25 +80,32 @@
       border-radius: var(--radius);
       padding: 20px;
     }
-    .card h2 { font-size: 1rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card h2 { font-size: 1.02rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
 
-    label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
-    textarea, select, input[type="text"] {
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 5px; font-weight: 500; }
+    textarea, select, input[type="text"], input[type="number"], input[type="range"] {
       width: 100%;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 8px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       font-family: inherit;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.15s;
     }
-    textarea:focus, select:focus, input:focus { border-color: var(--accent); }
-    textarea { min-height: 185px; resize: vertical; }
+    input[type="file"] {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+    }
+    textarea { min-height: 120px; resize: vertical; }
 
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -96,277 +116,540 @@
       border: none;
       border-radius: 8px;
       padding: 10px 16px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
+      text-decoration: none;
     }
     .btn:hover { background: var(--accent-hover); }
-    .btn:active { transform: translateY(1px); }
     .btn-ghost {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 11px;
-      font-size: 0.8rem;
-    }
-    .btn-ghost:hover { border-color: var(--accent); background: #212a3d; }
-
-    .diag-box {
-      margin-top: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .diag-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.86rem; }
-    .score-badge { font-weight: 700; padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; }
-    .score-hi { background: rgba(16, 185, 129, 0.18); color: var(--green); }
-    .score-mid { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
-    .diag-tip { font-size: 0.8rem; color: var(--muted); }
-
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .tab-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
       padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 0.82rem;
     }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-ghost:hover { border-color: var(--accent); }
 
-    .output-box {
+    canvas { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block; }
+
+    /* Batch Resizer list */
+    .resize-list { display: grid; gap: 10px; margin-top: 12px; }
+    .resize-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 15px;
-      margin-bottom: 12px;
-    }
-    .output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-    .platform-tag { font-weight: 600; font-size: 0.88rem; display: flex; align-items: center; gap: 8px; }
-    .char-count { font-size: 0.75rem; color: var(--muted); }
-    .char-ok { color: var(--green); }
-    .char-warn { color: var(--amber); }
-    pre {
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: #dce6f5;
-      line-height: 1.55;
-    }
-    .thread-card {
-      border-left: 3px solid var(--accent);
-      padding-left: 12px;
-      margin-bottom: 12px;
-    }
-    .fold-line {
-      margin: 8px 0;
-      border-top: 1px dashed var(--amber);
-      position: relative;
-      font-size: 0.72rem;
-      color: var(--amber);
-      padding-top: 2px;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
     }
 
-    .export-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    /* YouTube Simulator */
+    .yt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 760px) { .yt-grid { grid-template-columns: 1fr; } }
+    .yt-mock { background: #0f0f0f; border: 1px solid #272727; border-radius: 12px; padding: 14px; }
+    .yt-thumb-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #222; border-radius: 10px; overflow: hidden; }
+    .yt-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .yt-time { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.85); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 5px; border-radius: 4px; }
+    .yt-meta { display: flex; gap: 10px; margin-top: 10px; }
+    .yt-ava { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); flex-shrink: 0; display: grid; place-items: center; font-weight: 700; font-size: 0.8rem; }
+    .yt-title { font-size: 0.95rem; font-weight: 600; color: #f1f1f1; line-height: 1.3; }
+    .yt-sub { font-size: 0.78rem; color: #aaa; margin-top: 3px; }
+
+    /* Repurposer tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .output-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+    .output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 0.9rem; color: #dce6f5; }
+    .fold-line { margin: 8px 0; border-top: 1px dashed var(--amber); font-size: 0.72rem; color: var(--amber); padding-top: 2px; }
 
     .pro-banner {
-      margin-top: 32px;
+      margin-top: 30px;
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.1));
       border: 1px solid rgba(99, 102, 241, 0.45);
       border-radius: var(--radius);
-      padding: 26px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 24px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
+      gap: 20px;
     }
-    @media (max-width: 768px) { .pro-banner { grid-template-columns: 1fr; } }
-    .pro-list { list-style: none; margin: 12px 0 0; display: grid; gap: 7px; font-size: 0.9rem; color: #d6e0f0; }
-    .pro-list li::before { content: "✓ "; color: var(--green); font-weight: 700; }
-    .waitlist-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
-    .price-tag { font-size: 1.6rem; font-weight: 800; }
-    .price-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <span>⚡ ZeroSub Repurposer</span>
-        <span class="badge">v2 • 100% Local &amp; Free</span>
+        <span>⚡ ZeroSub Lab</span>
+        <span class="badge">4 Free Tools • No Watermark • 100% Local</span>
       </div>
-      <div class="header-actions">
-        <button class="btn btn-ghost" id="langToggleBtn" type="button">🌐 Output: English</button>
-        <a href="#pro-kit" class="btn btn-ghost" style="text-decoration:none;">Pro CLI Kit ($19) →</a>
-      </div>
+      <a href="#pro-kit" class="btn btn-ghost">Offline CLI Kit ($19) →</a>
     </header>
 
-    <section class="hero">
-      <h1>Turn 1 Rough Note into 5 Platform-Ready Assets — Auto Threading, Fold Checks &amp; Export.</h1>
-      <p>
-        Zero subscriptions, zero login, zero API lock-in. Paste any long or short note to auto-split X Threads,
-        check LinkedIn "See more" fold lines, diagnose hook strength, and export ready-to-schedule Markdown or CSV.
-      </p>
+    <nav class="nav-pills" id="toolNav">
+      <button class="nav-pill active" data-tool="toolMockup">📸 Screenshot &amp; Quote Studio</button>
+      <button class="nav-pill" data-tool="toolResizer">🖼️ Batch Image Resizer &amp; WebP</button>
+      <button class="nav-pill" data-tool="toolYT">📺 YouTube Thumbnail &amp; Title Preview</button>
+      <button class="nav-pill" data-tool="toolRepurpose">⚡ 1-to-5 Content Repurposer</button>
+    </nav>
+
+    <!-- TOOL 1: Screenshot & Quote Card Studio -->
+    <section id="toolMockup" class="tool-section active">
+      <div class="grid">
+        <div class="card">
+          <h2><span>📸 Screenshot &amp; Quote Card Studio</span></h2>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+            Turn any screenshot or quote into a clean social card (replaces $9/mo screenshot mockup tools). Zero watermarks.
+          </p>
+          <label>Upload Screenshot (Optional — leave empty for Quote Card):</label>
+          <input type="file" id="mockImgInput" accept="image/*" />
+
+          <label>Quote / Headline Text (shown if no screenshot):</label>
+          <textarea id="mockQuote" style="min-height:85px;">Stop paying $49/mo for creator tools you only use 10% of. Build local, own your assets.</textarea>
+
+          <div class="row">
+            <div>
+              <label>Author / Handle</label>
+              <input type="text" id="mockAuthor" value="@tdaiteam • ZeroSub Lab" />
+            </div>
+            <div>
+              <label>Gradient Preset</label>
+              <select id="mockGrad">
+                <option value="indigo">Indigo → Emerald</option>
+                <option value="sunset">Warm Sunset</option>
+                <option value="ocean">Deep Ocean</option>
+                <option value="midnight">Minimal Midnight</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Aspect Ratio</label>
+              <select id="mockRatio">
+                <option value="1200x675">16:9 (X / YouTube)</option>
+                <option value="1080x1080">1:1 (Square / IG)</option>
+                <option value="1080x1350">4:5 (IG Portrait)</option>
+              </select>
+            </div>
+            <div>
+              <label>Padding</label>
+              <input type="range" id="mockPad" min="40" max="140" value="80" />
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:10px;">
+            <button class="btn" id="mockDownloadBtn" style="flex:1;" type="button">⬇ Download Crisp PNG</button>
+            <button class="btn btn-ghost" id="mockClearImgBtn" type="button">Use Quote Mode</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span>Live Canvas Preview</span></h2>
+          <canvas id="mockCanvas" width="1200" height="675"></canvas>
+        </div>
+      </div>
     </section>
 
-    <div class="grid">
-      <!-- Left: Input + Diagnostics -->
+    <!-- TOOL 2: Batch Image Resizer & Compressor -->
+    <section id="toolResizer" class="tool-section">
       <div class="card">
-        <h2>
-          <span>1. Core Note / Article</span>
-          <button class="btn btn-ghost" id="sampleBtn" type="button">Load Example</button>
-        </h2>
-        <label for="rawInput">Paste your rough idea, blog excerpt, or bullet points:</label>
-        <textarea id="rawInput" placeholder="Paste any length of text. Longer notes automatically split into a numbered X Thread (1/N, 2/N)..."></textarea>
-
-        <div class="row">
+        <h2><span>🖼️ Batch Image Compressor &amp; Social Resizer</span></h2>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">
+          Resize &amp; compress multiple images locally in your browser (never uploaded to any server).
+        </p>
+        <div class="row" style="grid-template-columns:1.5fr 1fr 1fr 1fr;gap:10px;">
           <div>
-            <label for="angleSelect">Hook Angle</label>
-            <select id="angleSelect">
-              <option value="contrarian">Contrarian (Stop doing X)</option>
-              <option value="howto">Actionable How-To</option>
-              <option value="build">Build-in-Public Update</option>
-              <option value="story">Mini Case Study</option>
+            <label>Select Images (Multiple)</label>
+            <input type="file" id="resFiles" accept="image/*" multiple />
+          </div>
+          <div>
+            <label>Platform Size</label>
+            <select id="resPreset">
+              <option value="1280x720">YouTube Thumb (1280×720)</option>
+              <option value="1200x675">X Post (1200×675)</option>
+              <option value="1080x1350">IG Portrait (1080×1350)</option>
+              <option value="1080x1080">Square (1080×1080)</option>
+              <option value="keep">Keep Original Size</option>
             </select>
           </div>
           <div>
-            <label for="ctaInput">Your Link / CTA</label>
-            <input type="text" id="ctaInput" placeholder="e.g. Link in bio / Save this" />
+            <label>Format</label>
+            <select id="resFormat">
+              <option value="image/webp">WebP (Smallest)</option>
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/png">PNG</option>
+            </select>
+          </div>
+          <div>
+            <label>Quality (<span id="resQualVal">85</span>%)</label>
+            <input type="range" id="resQuality" min="40" max="100" value="85" />
           </div>
         </div>
+        <div style="margin-top:14px;">
+          <button class="btn" id="resProcessBtn" type="button">⚡ Compress &amp; Resize All</button>
+        </div>
+        <div class="resize-list" id="resResults"></div>
+      </div>
+    </section>
 
-        <div style="margin-top: 14px; display: flex; gap: 10px;">
-          <button class="btn" id="generateBtn" type="button" style="flex: 1;">⚡ Generate All 5 Platforms</button>
+    <!-- TOOL 3: YouTube Thumbnail & Title Simulator -->
+    <section id="toolYT" class="tool-section">
+      <div class="grid">
+        <div class="card">
+          <h2><span>📺 YouTube Thumbnail &amp; Title Preview</span></h2>
+          <label>Upload Thumbnail Image:</label>
+          <input type="file" id="ytThumbInput" accept="image/*" />
+          <label>Video Title (<span id="ytTitleLen">0</span> chars — mobile cuts off ~55 chars):</label>
+          <input type="text" id="ytTitleInput" value="I Replaced $98/mo in Creator Subscriptions With 4 Free Browser Tools" />
+          <div class="row">
+            <div>
+              <label>Channel Name</label>
+              <input type="text" id="ytChannelInput" value="ZeroSub Lab" />
+            </div>
+            <div>
+              <label>Video Length Badge</label>
+              <input type="text" id="ytDurInput" value="8:24" />
+            </div>
+          </div>
+          <div id="ytWarnBox" style="margin-top:12px;font-size:0.84rem;color:var(--amber);"></div>
         </div>
 
-        <div class="diag-box">
-          <div class="diag-top">
-            <span><strong>Hook &amp; Clarity Score</strong></span>
-            <span class="score-badge score-mid" id="hookScoreBadge">— / 100</span>
+        <div class="card">
+          <h2><span>Real Feed Previews</span></h2>
+          <div class="yt-grid">
+            <div>
+              <div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;">🖥️ Desktop Home Feed</div>
+              <div class="yt-mock">
+                <div class="yt-thumb-wrap">
+                  <img id="ytPrevImg1" alt="Thumbnail preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='100%25' height='100%25' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-family='sans-serif' font-size='24'%3EUpload Thumbnail%3C/text%3E%3C/svg%3E" />
+                  <span class="yt-time" id="ytPrevDur1">8:24</span>
+                </div>
+                <div class="yt-meta">
+                  <div class="yt-ava">Z</div>
+                  <div>
+                    <div class="yt-title" id="ytPrevTitle1">I Replaced $98/mo in Creator Subscriptions With 4 Free Browser Tools</div>
+                    <div class="yt-sub" id="ytPrevSub1">ZeroSub Lab • 12K views • 2 hours ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;">📱 Mobile Truncation (~55 chars)</div>
+              <div class="yt-mock" style="max-width:320px;">
+                <div class="yt-thumb-wrap">
+                  <img id="ytPrevImg2" alt="Mobile thumbnail preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='100%25' height='100%25' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-family='sans-serif' font-size='24'%3EUpload Thumbnail%3C/text%3E%3C/svg%3E" />
+                  <span class="yt-time" id="ytPrevDur2">8:24</span>
+                </div>
+                <div class="yt-meta">
+                  <div class="yt-ava">Z</div>
+                  <div>
+                    <div class="yt-title" id="ytPrevTitle2">I Replaced $98/mo in Creator Subscriptions With 4 Free...</div>
+                    <div class="yt-sub" id="ytPrevSub2">ZeroSub Lab • 12K views • 2h</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="diag-tip" id="diagTip">Paste text and click Generate to run readability &amp; hook diagnostics.</div>
         </div>
       </div>
+    </section>
 
-      <!-- Right: 5-Platform Tabbed Previews & Export -->
-      <div class="card">
-        <h2>
-          <span>2. Platform Previews &amp; Auto-Threading</span>
-        </h2>
-
-        <div class="tabs" id="platformTabs">
-          <button class="tab-btn active" data-tab="tabX">𝕏 X Single + Thread</button>
-          <button class="tab-btn" data-tab="tabThreads">🧵 Threads</button>
-          <button class="tab-btn" data-tab="tabLinkedIn">💼 LinkedIn</button>
-          <button class="tab-btn" data-tab="tabSubstack">✉️ Substack</button>
-          <button class="tab-btn" data-tab="tabShorts">🎬 Shorts Script</button>
-        </div>
-
-        <div id="tabX" class="tab-panel">
-          <div class="output-box">
-            <div class="output-header">
-              <span class="platform-tag">𝕏 Single Post <span class="char-count" id="xCount">0 / 280</span></span>
-              <button class="btn btn-ghost copy-btn" data-target="outX">Copy</button>
+    <!-- TOOL 4: 1-to-5 Content Repurposer -->
+    <section id="toolRepurpose" class="tool-section">
+      <div class="grid">
+        <div class="card">
+          <h2>
+            <span>⚡ 1-to-5 Content Repurposer</span>
+            <button class="btn btn-ghost" id="langToggleBtn" type="button">🌐 English</button>
+          </h2>
+          <textarea id="rawInput" placeholder="Paste any length of note. Longer notes auto-split into a numbered X Thread (1/N)..."></textarea>
+          <div class="row" style="margin-top:10px;">
+            <div>
+              <label>Hook Angle</label>
+              <select id="angleSelect">
+                <option value="contrarian">Contrarian (Stop doing X)</option>
+                <option value="howto">Actionable How-To</option>
+                <option value="build">Build-in-Public</option>
+                <option value="story">Mini Case Study</option>
+              </select>
             </div>
-            <pre id="outX">Your X post will appear here...</pre>
+            <div>
+              <label>Your Link / CTA</label>
+              <input type="text" id="ctaInput" placeholder="Link in bio" />
+            </div>
           </div>
-          <div class="output-box">
-            <div class="output-header">
-              <span class="platform-tag">🧵 Auto-Split X Thread <span class="char-count" id="threadCountBadge">0 tweets</span></span>
-              <button class="btn btn-ghost copy-btn" data-target="outThreadAll">Copy Full Thread</button>
-            </div>
-            <div id="threadContainer"><pre id="outThreadAll">Longer notes automatically split into 280-char numbered tweets...</pre></div>
-          </div>
-        </div>
-
-        <div id="tabThreads" class="tab-panel" style="display:none;">
-          <div class="output-box">
-            <div class="output-header">
-              <span class="platform-tag">🧵 Threads <span class="char-count" id="threadsCount">0 / 500</span></span>
-              <button class="btn btn-ghost copy-btn" data-target="outThreads">Copy</button>
-            </div>
-            <pre id="outThreads">Your Threads post will appear here...</pre>
+          <div style="margin-top:12px;display:flex;gap:10px;">
+            <button class="btn" id="generateBtn" type="button" style="flex:1;">⚡ Generate All 5</button>
+            <button class="btn btn-ghost" id="sampleBtn" type="button">Example</button>
           </div>
         </div>
 
-        <div id="tabLinkedIn" class="tab-panel" style="display:none;">
-          <div class="output-box">
-            <div class="output-header">
-              <span class="platform-tag">💼 LinkedIn (with 210-char "...see more" fold check)</span>
-              <button class="btn btn-ghost copy-btn" data-target="outLinkedIn">Copy</button>
-            </div>
-            <pre id="outLinkedInHook" style="color:#fff;font-weight:600;"></pre>
-            <div class="fold-line">✂️ Mobile "...see more" fold (~210 chars) — keep your hook above this line</div>
-            <pre id="outLinkedInBody"></pre>
-            <pre id="outLinkedIn" style="display:none;"></pre>
+        <div class="card">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="tabX">𝕏 X + Thread</button>
+            <button class="tab-btn" data-tab="tabThreads">🧵 Threads</button>
+            <button class="tab-btn" data-tab="tabLinkedIn">💼 LinkedIn</button>
+            <button class="tab-btn" data-tab="tabSubstack">✉️ Substack</button>
+            <button class="tab-btn" data-tab="tabShorts">🎬 Shorts</button>
           </div>
-        </div>
-
-        <div id="tabSubstack" class="tab-panel" style="display:none;">
-          <div class="output-box">
-            <div class="output-header">
-              <span class="platform-tag">✉️ Substack Note / Newsletter Intro</span>
-              <button class="btn btn-ghost copy-btn" data-target="outSubstack">Copy</button>
+          <div id="tabX" class="tab-panel">
+            <div class="output-box">
+              <div class="output-header"><strong>𝕏 Single</strong><button class="btn btn-ghost copy-btn" data-target="outX">Copy</button></div>
+              <pre id="outX">Click Generate...</pre>
             </div>
-            <pre id="outSubstack">Your Substack draft will appear here...</pre>
-          </div>
-        </div>
-
-        <div id="tabShorts" class="tab-panel" style="display:none;">
-          <div class="output-box">
-            <div class="output-header">
-              <span class="platform-tag">🎬 YouTube Shorts / Reels (45s Script)</span>
-              <button class="btn btn-ghost copy-btn" data-target="outShorts">Copy</button>
+            <div class="output-box">
+              <div class="output-header"><strong>🧵 Auto-Split Thread</strong><button class="btn btn-ghost copy-btn" data-target="outThreadAll">Copy All</button></div>
+              <pre id="outThreadAll">Longer notes auto-split here...</pre>
             </div>
-            <pre id="outShorts">Your Shorts script will appear here...</pre>
           </div>
-        </div>
-
-        <div class="export-bar">
-          <button class="btn btn-ghost" id="exportMdBtn" type="button">⬇ Download .MD Pack</button>
-          <button class="btn btn-ghost" id="exportCsvBtn" type="button">⬇ Download .CSV Schedule</button>
+          <div id="tabThreads" class="tab-panel" style="display:none;">
+            <div class="output-box"><div class="output-header"><strong>🧵 Threads</strong><button class="btn btn-ghost copy-btn" data-target="outThreads">Copy</button></div><pre id="outThreads"></pre></div>
+          </div>
+          <div id="tabLinkedIn" class="tab-panel" style="display:none;">
+            <div class="output-box">
+              <div class="output-header"><strong>💼 LinkedIn</strong><button class="btn btn-ghost copy-btn" data-target="outLinkedIn">Copy</button></div>
+              <pre id="outLinkedInHook" style="color:#fff;font-weight:600;"></pre>
+              <div class="fold-line">✂️ Mobile "...see more" fold (~210 chars)</div>
+              <pre id="outLinkedInBody"></pre>
+              <pre id="outLinkedIn" style="display:none;"></pre>
+            </div>
+          </div>
+          <div id="tabSubstack" class="tab-panel" style="display:none;">
+            <div class="output-box"><div class="output-header"><strong>✉️ Substack</strong><button class="btn btn-ghost copy-btn" data-target="outSubstack">Copy</button></div><pre id="outSubstack"></pre></div>
+          </div>
+          <div id="tabShorts" class="tab-panel" style="display:none;">
+            <div class="output-box"><div class="output-header"><strong>🎬 Shorts</strong><button class="btn btn-ghost copy-btn" data-target="outShorts">Copy</button></div><pre id="outShorts"></pre></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="btn btn-ghost" id="exportMdBtn" type="button">⬇ .MD Pack</button>
+            <button class="btn btn-ghost" id="exportCsvBtn" type="button">⬇ .CSV Schedule</button>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Pro Kit / Waitlist Section -->
     <section class="pro-banner" id="pro-kit">
       <div>
-        <span class="badge">No Monthly Fees Ever</span>
-        <h2 style="font-size: 1.55rem; margin-top: 10px;">ZeroSub Creator Pro Kit (Batch Folder CLI + 58 Bilingual Hooks)</h2>
-        <p style="color: var(--muted); margin-top: 6px;">
-          Process 30+ Markdown notes into a full month of scheduled posts &amp; CSV calendars in 1 command.
-        </p>
-        <ul class="pro-list">
-          <li>Python Batch Folder CLI (Markdown folder → 30-day CSV + Thread splitter)</li>
-          <li>58 Proven Bilingual Hook &amp; CTA Frameworks (English + 繁體中文)</li>
-          <li>Zero API Lock-in — runs 100% offline on your machine forever</li>
-        </ul>
+        <span class="badge">Offline Automation Pack</span>
+        <h2 style="font-size:1.35rem;margin-top:8px;">ZeroSub Pro CLI Kit ($19 One-Time • Early Bird)</h2>
+        <p style="color:var(--muted);font-size:0.9rem;">Batch-convert entire Markdown folders into 30-day CSV calendars + 58 bilingual hook templates.</p>
       </div>
-
-      <div class="waitlist-box">
-        <div class="price-tag">$19 <span style="font-size: 0.9rem; font-weight: 400; color: var(--muted); text-decoration: line-through;">$29</span></div>
-        <div class="price-sub">One-time payment • Early-bird waitlist (35% off)</div>
-        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;">
-          Join the early-bird list in 10 seconds — no payment details required today.
-        </p>
-        <a
-          href="https://docs.google.com/forms/d/e/1FAIpQLSfx_gFIMO9V4jXO6-09ZH7zcV8vXjE3103rjyLTnEPWCy9cUw/viewform"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn"
-          style="width: 100%; text-decoration: none;"
-        >Reserve Early-Bird Access →</a>
-      </div>
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSfx_gFIMO9V4jXO6-09ZH7zcV8vXjE3103rjyLTnEPWCy9cUw/viewform"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn"
+      >Reserve Early-Bird ($19) →</a>
     </section>
   </div>
 
   <script>
+    // Top-level Tool Navigation
+    document.querySelectorAll(".nav-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".tool-section").forEach(s => s.classList.remove("active"));
+        pill.classList.add("active");
+        document.getElementById(pill.dataset.tool).classList.add("active");
+      });
+    });
+
+    // ---------------- TOOL 1: MOCKUP & QUOTE STUDIO ----------------
+    const mockCanvas = document.getElementById("mockCanvas");
+    const mctx = mockCanvas.getContext("2d");
+    let uploadedMockImg = null;
+
+    const GRADS = {
+      indigo: ["#4f46e5", "#10b981"],
+      sunset: ["#f97316", "#ec4899"],
+      ocean: ["#0284c7", "#0f172a"],
+      midnight: ["#1e293b", "#090c12"]
+    };
+
+    function drawMockup() {
+      const [w, h] = document.getElementById("mockRatio").value.split("x").map(Number);
+      mockCanvas.width = w;
+      mockCanvas.height = h;
+      const pad = Number(document.getElementById("mockPad").value);
+      const [c1, c2] = GRADS[document.getElementById("mockGrad").value];
+
+      const grad = mctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      mctx.fillStyle = grad;
+      mctx.fillRect(0, 0, w, h);
+
+      if (uploadedMockImg) {
+        const maxW = w - pad * 2;
+        const maxH = h - pad * 2;
+        const scale = Math.min(maxW / uploadedMockImg.width, maxH / uploadedMockImg.height);
+        const dw = uploadedMockImg.width * scale;
+        const dh = uploadedMockImg.height * scale;
+        const dx = (w - dw) / 2;
+        const dy = (h - dh) / 2;
+
+        mctx.save();
+        mctx.shadowColor = "rgba(0,0,0,0.45)";
+        mctx.shadowBlur = 40;
+        mctx.shadowOffsetY = 20;
+        mctx.beginPath();
+        mctx.roundRect(dx, dy, dw, dh, 18);
+        mctx.clip();
+        mctx.drawImage(uploadedMockImg, dx, dy, dw, dh);
+        mctx.restore();
+      } else {
+        const cardW = w - pad * 2;
+        const cardH = h - pad * 2;
+        mctx.save();
+        mctx.shadowColor = "rgba(0,0,0,0.45)";
+        mctx.shadowBlur = 45;
+        mctx.shadowOffsetY = 18;
+        mctx.fillStyle = "rgba(15, 20, 30, 0.92)";
+        mctx.beginPath();
+        mctx.roundRect(pad, pad, cardW, cardH, 24);
+        mctx.fill();
+        mctx.restore();
+
+        // Quote text wrapping
+        const quote = document.getElementById("mockQuote").value;
+        const fontSize = Math.round(w * 0.036);
+        mctx.fillStyle = "#f8fafc";
+        mctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+        const words = quote.split(" ");
+        const lines = [];
+        let cur = "";
+        for (const word of words) {
+          const test = cur ? `${cur} ${word}` : word;
+          if (mctx.measureText(test).width > cardW - 110) {
+            lines.push(cur);
+            cur = word;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+
+        const lineH = fontSize * 1.4;
+        let y = h / 2 - (lines.length * lineH) / 2 + fontSize * 0.3;
+        for (const ln of lines) {
+          mctx.fillText(ln, pad + 55, y);
+          y += lineH;
+        }
+        mctx.fillStyle = "#94a3b8";
+        mctx.font = `600 ${Math.round(w * 0.02)}px sans-serif`;
+        mctx.fillText(document.getElementById("mockAuthor").value, pad + 55, pad + cardH - 45);
+      }
+    }
+
+    document.getElementById("mockImgInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => { uploadedMockImg = img; drawMockup(); };
+      img.src = URL.createObjectURL(file);
+    });
+    document.getElementById("mockClearImgBtn").addEventListener("click", () => {
+      uploadedMockImg = null;
+      document.getElementById("mockImgInput").value = "";
+      drawMockup();
+    });
+    ["mockQuote", "mockAuthor", "mockGrad", "mockRatio", "mockPad"].forEach(id => {
+      document.getElementById(id).addEventListener("input", drawMockup);
+    });
+    document.getElementById("mockDownloadBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = "zerosub_card.png";
+      a.href = mockCanvas.toDataURL("image/png");
+      a.click();
+    });
+    drawMockup();
+
+    // ---------------- TOOL 2: BATCH IMAGE RESIZER ----------------
+    document.getElementById("resQuality").addEventListener("input", (e) => {
+      document.getElementById("resQualVal").textContent = e.target.value;
+    });
+    document.getElementById("resProcessBtn").addEventListener("click", async () => {
+      const files = Array.from(document.getElementById("resFiles").files);
+      const outEl = document.getElementById("resResults");
+      outEl.innerHTML = "";
+      if (!files.length) {
+        outEl.innerHTML = `<div class="resize-item">Please select at least 1 image above.</div>`;
+        return;
+      }
+      const preset = document.getElementById("resPreset").value;
+      const fmt = document.getElementById("resFormat").value;
+      const qual = Number(document.getElementById("resQuality").value) / 100;
+      const ext = fmt.split("/")[1];
+
+      for (const file of files) {
+        const img = await new Promise(res => {
+          const i = new Image();
+          i.onload = () => res(i);
+          i.src = URL.createObjectURL(file);
+        });
+        let tw = img.width, th = img.height;
+        if (preset !== "keep") {
+          [tw, th] = preset.split("x").map(Number);
+        }
+        const c = document.createElement("canvas");
+        c.width = tw; c.height = th;
+        const ctx = c.getContext("2d");
+        const scale = Math.max(tw / img.width, th / img.height);
+        const sw = img.width * scale, sh = img.height * scale;
+        ctx.drawImage(img, (tw - sw) / 2, (th - sh) / 2, sw, sh);
+
+        const blob = await new Promise(res => c.toBlob(res, fmt, qual));
+        const url = URL.createObjectURL(blob);
+        const origKB = (file.size / 1024).toFixed(1);
+        const newKB = (blob.size / 1024).toFixed(1);
+        const row = document.createElement("div");
+        row.className = "resize-item";
+        row.innerHTML = `<span><strong>${file.name}</strong> (${tw}×${th}) • ${origKB} KB → <strong style="color:var(--green)">${newKB} KB</strong></span>`;
+        const dl = document.createElement("a");
+        dl.className = "btn btn-ghost";
+        dl.href = url;
+        dl.download = `${file.name.replace(/\.[^.]+$/, "")}_${tw}x${th}.${ext}`;
+        dl.textContent = "⬇ Download";
+        row.appendChild(dl);
+        outEl.appendChild(row);
+      }
+    });
+
+    // ---------------- TOOL 3: YOUTUBE SIMULATOR ----------------
+    function updateYT() {
+      const title = document.getElementById("ytTitleInput").value;
+      const chan = document.getElementById("ytChannelInput").value;
+      const dur = document.getElementById("ytDurInput").value;
+      document.getElementById("ytTitleLen").textContent = title.length;
+      document.getElementById("ytPrevTitle1").textContent = title;
+      document.getElementById("ytPrevTitle2").textContent = title.length > 55 ? title.slice(0, 52) + "..." : title;
+      document.getElementById("ytPrevDur1").textContent = dur;
+      document.getElementById("ytPrevDur2").textContent = dur;
+      document.getElementById("ytPrevSub1").textContent = `${chan} • 12K views • 2 hours ago`;
+      document.getElementById("ytPrevSub2").textContent = `${chan} • 12K views • 2h`;
+      document.getElementById("ytWarnBox").textContent = title.length > 55
+        ? `⚠️ Your title is ${title.length} chars — ${title.length - 52} chars will be cut off on mobile feeds.`
+        : "✅ Title fits cleanly on both desktop and mobile feeds.";
+    }
+    document.getElementById("ytThumbInput").addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      document.getElementById("ytPrevImg1").src = url;
+      document.getElementById("ytPrevImg2").src = url;
+    });
+    ["ytTitleInput", "ytChannelInput", "ytDurInput"].forEach(id => document.getElementById(id).addEventListener("input", updateYT));
+    updateYT();
+
+    // ---------------- TOOL 4: REPURPOSER ----------------
     let outputLang = "en";
     const HOOKS = {
       en: {
@@ -382,17 +665,11 @@
         story: "以前我每天花 2 小時重複排版，直到我改掉這個習慣："
       }
     };
-
-    const rawInput = document.getElementById("rawInput");
-    const angleSelect = document.getElementById("angleSelect");
-    const ctaInput = document.getElementById("ctaInput");
-
     document.getElementById("langToggleBtn").addEventListener("click", (e) => {
       outputLang = outputLang === "en" ? "zh" : "en";
-      e.target.textContent = outputLang === "en" ? "🌐 Output: English" : "🌐 輸出語言: 繁體中文";
-      if (rawInput.value.trim()) generate();
+      e.target.textContent = outputLang === "en" ? "🌐 English" : "🌐 繁體中文";
+      if (document.getElementById("rawInput").value.trim()) generateRepurpose();
     });
-
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -401,163 +678,58 @@
         document.getElementById(btn.dataset.tab).style.display = "block";
       });
     });
-
-    function splitSentences(text) {
-      return text.replace(/\n+/g, " ").split(/(?<=[.!?。！？])\s*/).map(s => s.trim()).filter(Boolean);
-    }
-
-    function diagnose(text, sentences) {
-      let score = 50;
-      const tips = [];
-      if (/\d/.test(text)) score += 15; else tips.push("Add a specific number (e.g. '4x', '60s', '$49') to boost curiosity.");
-      if (sentences.length >= 3) score += 15; else tips.push("Break your idea into at least 3 punchy sentences.");
-      if (text.length >= 80 && text.length <= 1200) score += 10;
-      if (/[?？!]/.test(text)) score += 10; else tips.push("End or open with a question to invite replies.");
-      score = Math.min(100, score);
-      const badge = document.getElementById("hookScoreBadge");
-      badge.textContent = `${score} / 100`;
-      badge.className = "score-badge " + (score >= 75 ? "score-hi" : "score-mid");
-      document.getElementById("diagTip").textContent = tips.length ? tips[0] : "Strong structure: clear numbers, punchy pacing, and high reply potential.";
-    }
-
-    function buildThread(hook, sentences, cta) {
-      const chunks = [hook];
-      let cur = "";
-      for (const s of sentences) {
-        const cand = cur ? `${cur} ${s}` : s;
-        if (cand.length <= 250) {
-          cur = cand;
-        } else {
-          if (cur) chunks.push(cur);
-          cur = s.slice(0, 250);
-        }
-      }
-      if (cur) chunks.push(cur);
-      chunks.push(`TL;DR:\n\n→ ${cta}`);
-      return chunks.map((c, i) => `${i + 1}/${chunks.length} ${c}`.slice(0, 280));
-    }
-
-    function generate() {
-      const text = rawInput.value.trim();
+    function generateRepurpose() {
+      const text = document.getElementById("rawInput").value.trim();
       if (!text) return;
-      localStorage.setItem("zerosub_last_draft", text);
-
-      const angle = angleSelect.value;
+      const angle = document.getElementById("angleSelect").value;
       const hook = HOOKS[outputLang][angle];
-      const cta = ctaInput.value.trim() || (outputLang === "en" ? "Try the free ZeroSub tool (link in bio)." : "免費版工具連結在主頁，歡迎實測。");
-      const sentences = splitSentences(text);
+      const cta = document.getElementById("ctaInput").value.trim() || "Link in bio";
+      const sentences = text.replace(/\n+/g, " ").split(/(?<=[.!?。！？])\s*/).map(s => s.trim()).filter(Boolean);
       const core = sentences[0] || text;
       const points = sentences.slice(1, 5);
 
-      diagnose(text, sentences);
-
-      // 1. X Single
       let xPost = `${hook}\n\n${core}\n\n→ ${cta}`;
-      if (xPost.length > 280) {
-        const budget = Math.max(40, 280 - hook.length - cta.length - 12);
-        xPost = `${hook}\n\n${core.slice(0, budget)}...\n\n→ ${cta}`;
-      }
+      if (xPost.length > 280) xPost = `${hook}\n\n${core.slice(0, 120)}...\n\n→ ${cta}`;
       document.getElementById("outX").textContent = xPost;
-      const xCountEl = document.getElementById("xCount");
-      xCountEl.textContent = `${xPost.length} / 280`;
-      xCountEl.className = "char-count " + (xPost.length <= 280 ? "char-ok" : "char-warn");
 
-      // 2. X Thread
-      const tweets = buildThread(hook, sentences, cta);
-      document.getElementById("threadCountBadge").textContent = `${tweets.length} tweets`;
-      document.getElementById("outThreadAll").textContent = tweets.join("\n\n---\n\n");
-      const tc = document.getElementById("threadContainer");
-      tc.innerHTML = "";
-      tweets.forEach(t => {
-        const div = document.createElement("div");
-        div.className = "thread-card";
-        const pre = document.createElement("pre");
-        pre.textContent = t;
-        div.appendChild(pre);
-        tc.appendChild(div);
-      });
-      // Keep hidden pre for Copy Full Thread
-      const hiddenAll = document.createElement("pre");
-      hiddenAll.id = "outThreadAll";
-      hiddenAll.style.display = "none";
-      hiddenAll.textContent = tweets.join("\n\n---\n\n");
-      tc.appendChild(hiddenAll);
+      const chunks = [hook, ...sentences, `→ ${cta}`];
+      document.getElementById("outThreadAll").textContent = chunks.map((c, i) => `${i + 1}/${chunks.length} ${c}`.slice(0, 280)).join("\n\n---\n\n");
 
-      // 3. Threads
       const bullets = points.length ? points.map(p => `• ${p}`).join("\n") : `• ${core}`;
-      const ask = outputLang === "en" ? "What's your take? 👇" : "你怎麼看？留言聊聊 👇";
-      const threadsPost = `${hook}\n\n${bullets}\n\n${ask}\n(${cta})`.slice(0, 500);
-      document.getElementById("outThreads").textContent = threadsPost;
-      const tCountEl = document.getElementById("threadsCount");
-      tCountEl.textContent = `${threadsPost.length} / 500`;
-      tCountEl.className = "char-count " + (threadsPost.length <= 500 ? "char-ok" : "char-warn");
+      document.getElementById("outThreads").textContent = `${hook}\n\n${bullets}\n\n(${cta})`.slice(0, 500);
 
-      // 4. LinkedIn (210-char fold check)
       const liHook = `${hook}\n\n${core}`.slice(0, 205);
       const liBody = `\n${points.map(p => `→ ${p}`).join("\n")}\n\n${cta}`;
       document.getElementById("outLinkedInHook").textContent = liHook;
       document.getElementById("outLinkedInBody").textContent = liBody;
       document.getElementById("outLinkedIn").textContent = `${liHook}\n${liBody}`;
 
-      // 5. Substack
-      document.getElementById("outSubstack").textContent = `${hook}\n\n${text}\n\nKey takeaway: ${core}\n\n—\n${cta}`;
-
-      // 6. Shorts
-      const middle = points.length ? points.join(" ") : core;
-      document.getElementById("outShorts").textContent = `[0-3s HOOK]\n${hook}\n\n[3-30s VALUE]\n${core}\n${middle}\n\n[30-45s CTA]\n${cta} (link in pinned comment).`;
+      document.getElementById("outSubstack").textContent = `${hook}\n\n${text}\n\n—\n${cta}`;
+      document.getElementById("outShorts").textContent = `[0-3s HOOK]\n${hook}\n\n[3-30s VALUE]\n${core}\n\n[30-45s CTA]\n${cta}`;
     }
-
-    document.getElementById("generateBtn").addEventListener("click", generate);
-
+    document.getElementById("generateBtn").addEventListener("click", generateRepurpose);
     document.getElementById("sampleBtn").addEventListener("click", () => {
-      rawInput.value = outputLang === "en"
-        ? "Most solo creators burn out because they pay $49/mo for bloated SaaS tools and rewrite every post from scratch. Instead, capture 1 sharp core insight per day. Split long thoughts into a crisp X Thread, spark replies on Threads, respect LinkedIn's 210-char fold, expand on Substack, and film a 30-second demo for Shorts."
-        : "大多數一人創作者放棄的原因，不是沒有想法，而是每個月花 $49 買用不到的 SaaS，還要為每個平台重寫四次貼文。只要每天寫下 1 個核心觀點，自動拆成 X 串文、Threads 互動條列、Substack 長文與 30 秒短影音腳本，就能零月費持續輸出。";
-      ctaInput.value = outputLang === "en" ? "Try ZeroSub Repurposer free (link in bio)" : "免費線上版在主頁，歡迎拿去測";
-      generate();
+      document.getElementById("rawInput").value = "Most solo creators burn out because they pay $49/mo for bloated SaaS tools. Keep 1 core idea per day, frame your screenshots cleanly, compress thumbnails locally, and preview mobile cutoffs before publishing.";
+      generateRepurpose();
     });
-
     document.querySelectorAll(".copy-btn").forEach(btn => {
       btn.addEventListener("click", async () => {
-        const target = document.getElementById(btn.dataset.target);
-        if (!target) return;
-        await navigator.clipboard.writeText(target.textContent);
+        await navigator.clipboard.writeText(document.getElementById(btn.dataset.target).textContent);
         const orig = btn.textContent;
         btn.textContent = "Copied!";
         setTimeout(() => (btn.textContent = orig), 1400);
       });
     });
-
-    function downloadFile(filename, content, mime) {
-      const blob = new Blob([content], { type: mime });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
-    }
-
     document.getElementById("exportMdBtn").addEventListener("click", () => {
-      const md = `# ZeroSub Content Pack\n\n## X Single\n${document.getElementById("outX").textContent}\n\n## X Thread\n${document.getElementById("outThreadAll").textContent}\n\n## Threads\n${document.getElementById("outThreads").textContent}\n\n## LinkedIn\n${document.getElementById("outLinkedIn").textContent}\n\n## Substack\n${document.getElementById("outSubstack").textContent}\n\n## Shorts Script\n${document.getElementById("outShorts").textContent}\n`;
-      downloadFile("zerosub_pack.md", md, "text/markdown;charset=utf-8");
+      const blob = new Blob([document.getElementById("outThreadAll").textContent], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "zerosub_pack.md"; a.click();
     });
-
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const esc = (s) => `"${(s || "").replace(/"/g, '""')}"`;
-      const rows = [
-        ["Platform", "Draft"],
-        ["X_Single", document.getElementById("outX").textContent],
-        ["X_Thread", document.getElementById("outThreadAll").textContent],
-        ["Threads", document.getElementById("outThreads").textContent],
-        ["LinkedIn", document.getElementById("outLinkedIn").textContent],
-        ["Substack", document.getElementById("outSubstack").textContent],
-        ["Shorts_Script", document.getElementById("outShorts").textContent]
-      ];
-      const csv = "\uFEFF" + rows.map(r => r.map(esc).join(",")).join("\n");
-      downloadFile("zerosub_schedule.csv", csv, "text/csv;charset=utf-8");
+      const esc = s => `"${(s || "").replace(/"/g, '""')}"`;
+      const csv = "\uFEFFPlatform,Draft\nX," + esc(document.getElementById("outX").textContent) + "\nThreads," + esc(document.getElementById("outThreads").textContent);
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "zerosub_schedule.csv"; a.click();
     });
-
-    const saved = localStorage.getItem("zerosub_last_draft");
-    if (saved) { rawInput.value = saved; generate(); }
   </script>
 </body>
 </html>
