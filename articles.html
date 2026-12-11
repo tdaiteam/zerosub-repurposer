@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroSub Lab — Tutorials, AI Benchmarks &amp; Freelance Reports (EN / 繁中)</title>
+  <meta name="description" content="Practical tutorials, local vs cloud AI benchmarks, freelance anti-scam reports, and mindfulness columns by ZeroSub Lab &amp; 零開始." />
+  <meta property="og:title" content="ZeroSub Lab — Tutorials, Benchmarks &amp; Reports" />
+  <meta property="og:description" content="Zero-fluff guides on replacing paid SaaS, benchmarking local AI, freelancing safely, and creator workflows." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121933;
+      --surface-2: #1a2344;
+      --border: #28345e;
+      --text: #eef2ff;
+      --muted: #9aa7d1;
+      --accent: #6366f1;
+      --accent-2: #10b981;
+      --warn: #f59e0b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1b254b 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--text); }
+    .badge {
+      font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: linear-gradient(135deg, var(--accent), #4f46e5); color: #fff; border: none;
+      border-radius: 10px; padding: 9px 15px; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; text-decoration: none; transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-ghost { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost.active-nav { border-color: var(--accent); background: rgba(99, 102, 241, 0.22); }
+
+    .hero { margin-bottom: 24px; }
+    .hero h1 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 720px; font-size: 0.96rem; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .pill {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+    .article-card {
+      background: rgba(18, 25, 51, 0.92); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .article-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.76rem; color: var(--muted); }
+    .tag {
+      padding: 2px 8px; border-radius: 6px; font-weight: 600;
+      background: rgba(99, 102, 241, 0.16); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+    .tag.zh { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.3); }
+    .article-card h2 { font-size: 1.12rem; line-height: 1.4; }
+    .article-card p { font-size: 0.88rem; color: var(--muted); }
+
+    .reader-view {
+      display: none; background: rgba(18, 25, 51, 0.96); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px; margin-top: 10px;
+    }
+    .reader-view.active { display: block; }
+    .reader-body h3 { font-size: 1.2rem; margin: 22px 0 10px; color: #c7d2fe; }
+    .reader-body p { margin-bottom: 14px; color: #dbe4ff; }
+    .reader-body ul, .reader-body ol { margin: 0 0 16px 22px; color: #dbe4ff; }
+    .reader-body li { margin-bottom: 6px; }
+    .reader-body table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88rem; }
+    .reader-body th, .reader-body td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    .reader-body th { background: var(--surface-2); color: #c7d2fe; }
+    .callout {
+      background: rgba(16, 185, 129, 0.1); border-left: 3px solid var(--accent-2);
+      padding: 12px 16px; border-radius: 8px; margin: 16px 0; font-size: 0.9rem;
+    }
+    .cta-box {
+      margin-top: 26px; padding: 18px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <span>⚡ ZeroSub Lab</span>
+        <span class="badge">EN + 繁體中文</span>
+      </a>
+      <nav class="top-nav">
+        <a href="index.html" class="btn btn-ghost">🛠️ 5 Free Tools</a>
+        <a href="articles.html" class="btn btn-ghost active-nav">📚 Articles &amp; Reviews</a>
+        <a href="services.html" class="btn btn-ghost">💼 Hire / Services</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="hubHeader">
+      <h1>Tutorials, Real-World Benchmarks &amp; Field Reports</h1>
+      <p>
+        English guides for global creators &amp; freelancers, plus Traditional Chinese tutorials, scam-defense reports, and mindfulness columns (零開始). Zero-cost stack, real hardware &amp; platform data.
+      </p>
+    </section>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="pill active" data-filter="all">All (4)</button>
+      <button class="pill" data-filter="en">🌐 English</button>
+      <button class="pill" data-filter="zh">🇹🇼 繁體中文</button>
+      <button class="pill" data-filter="review">📊 Reviews &amp; Benchmarks</button>
+      <button class="pill" data-filter="tutorial">🛠️ Tool Tutorials</button>
+      <button class="pill" data-filter="freelance">💼 Freelance Reports</button>
+      <button class="pill" data-filter="column">🌿 情感圖文專欄</button>
+    </div>
+
+    <div class="articles-grid" id="articlesGrid"></div>
+
+    <article class="reader-view" id="readerView">
+      <button class="btn btn-ghost" id="backToHubBtn" type="button" style="margin-bottom:18px;">← Back to All Articles</button>
+      <div class="meta-row" id="readerMeta" style="margin-bottom:10px;"></div>
+      <h1 id="readerTitle" style="font-size:1.7rem;line-height:1.3;margin-bottom:18px;"></h1>
+      <div class="reader-body" id="readerBody"></div>
+      <div class="cta-box">
+        <div>
+          <strong style="font-size:1.02rem;">Try Our 5 Free Browser Tools or Book a Custom Build</strong>
+          <p style="color:var(--muted);font-size:0.86rem;margin-top:4px;">No login required for tools. Custom Python scripts ($20+), landing pages ($80+), and EN→ZH localization ($10+).</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="index.html" class="btn btn-ghost">Open Free Tools</a>
+          <a href="services.html" class="btn">View Services →</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const ARTICLES = [
+      {
+        id: "local-vs-cloud-ai-benchmark",
+        lang: "en",
+        category: "review",
+        badge: "Benchmark & Review",
+        date: "2026-12-11",
+        readTime: "4 min read",
+        title: "Local AI Video (RTX 3060 12GB) vs. Cloud Compute: Real Speed & Cost Notes",
+        summary: "What actually happens when a solo creator tries to run heavy 14B video generation locally on a 12GB GPU — and the lightweight workflow that replaced it.",
+        body: `
+          <p>Every AI tutorial promises "free unlimited local video generation." When you actually run a 14B-class video pipeline locally on an <strong>RTX 3060 (12GB VRAM)</strong>, reality hits fast.</p>
+          <h3>Observed Local Hardware Bottleneck</h3>
+          <ul>
+            <li><strong>GPU Utilization:</strong> Spikes to <strong>100%</strong> for 8+ minutes per short clip, making the workstation unusable for normal work during rendering.</li>
+            <li><strong>Throughput Reality:</strong> You cannot "mass-produce" daily multi-channel videos on a single mid-range consumer GPU without thermal and time bottlenecks.</li>
+          </ul>
+          <h3>Practical Comparison</h3>
+          <table>
+            <thead><tr><th>Approach</th><th>Hardware Load</th><th>Turnaround</th><th>Best Use Case</th></tr></thead>
+            <tbody>
+              <tr><td>Local 14B Video (RTX 3060 12GB)</td><td>100% GPU lock</td><td>8+ min / short clip</td><td>Occasional hero clips only</td></tr>
+              <tr><td>Google Colab Compute Units</td><td>0% local GPU</td><td>Cloud-queued</td><td>Heavy video experiments without stalling PC</td></tr>
+              <tr><td>Browser Canvas + Pillow Cards</td><td>&lt; 2% CPU</td><td>Instant (&lt; 1 sec)</td><td>Daily X, IG, Threads &amp; YouTube thumbnails</td></tr>
+            </tbody>
+          </table>
+          <div class="callout"><strong>Takeaway:</strong> Match the tool to the distribution channel. Save heavy GPU renders for flagship pieces, and use fast deterministic Canvas/Python pipelines for daily publishing.</div>
+        `
+      },
+      {
+        id: "replace-100-saas-with-5-tools",
+        lang: "en",
+        category: "tutorial",
+        badge: "Tutorial",
+        date: "2026-12-11",
+        readTime: "5 min read",
+        title: "How to Replace $100/mo in Creator & Freelancer SaaS with 5 Local Browser Tools",
+        summary: "A step-by-step walkthrough of our 5 zero-login HTML5 tools: Quote Studios, WebP Batch Resizing, YouTube Cutoffs, Repurposing, and Invoice PDFs.",
+        body: `
+          <p>Most solo creators and freelancers burn $50–$100/month on subscriptions before earning their first dollar. Everything in <strong>ZeroSub Lab</strong> runs 100% inside your browser using HTML5 Canvas and local JavaScript—meaning zero server fees and zero watermarks.</p>
+          <h3>The 5-Tool Daily Stack</h3>
+          <ol>
+            <li><strong>Screenshot &amp; Quote Studio:</strong> Upload any app screenshot or type a crisp insight, pick a gradient or dark frame, and export a 1080×1080 or 16:9 PNG.</li>
+            <li><strong>Batch Image Resizer &amp; WebP Compressor:</strong> Drop multiple images, pick IG Portrait (1080×1350), Square, or X/YT 16:9, and compress locally to WebP or JPEG.</li>
+            <li><strong>YouTube Thumbnail &amp; Title Preview:</strong> Check exact title truncation on Desktop (~60 chars) vs. Mobile (~45 chars) before you publish.</li>
+            <li><strong>1-to-5 Content Repurposer:</strong> Paste one core idea and generate tailored drafts for X, Threads, LinkedIn, Substack, and Shorts scripts.</li>
+            <li><strong>Invoice &amp; Quote PDF Generator:</strong> Create multi-currency (USD, TWD, EUR) client quotes and invoices and save directly to PDF via browser print.</li>
+          </ol>
+          <p>All 5 tools are live on the <a href="index.html" style="color:#a5b4fc;">ZeroSub Lab Home Page</a>.</p>
+        `
+      },
+      {
+        id: "fiverr-scam-defense-and-pricing-zh",
+        lang: "zh",
+        category: "freelance",
+        badge: "實戰報導",
+        date: "2026-12-11",
+        readTime: "5 分鐘閱讀",
+        title: "接案防詐與定價實錄：從 Fiverr 釣魚陷阱到 0 元啟動接案的真實筆記",
+        summary: "記錄新開張 Fiverr 帳號遇到的 5 起 .html/.pdf 釣魚私訊與 Telegram 假單特徵，以及如何設計破冰定價與零風險託管流程。",
+        body: `
+          <p>剛開通接案平台時，最先找上門的往往不是真實買家，而是專門鎖定新手的詐騙機器人。以下是我們實際遇到的真實樣態整理：</p>
+          <h3>新手必防的 3 種接案詐騙手法</h3>
+          <ul>
+            <li><strong>假檔案釣魚（.html / 可疑 .pdf）：</strong>對方聲稱「需求規格書在附件」，實際上夾帶會導向假登入頁或盜取 Cookie 的 HTML 檔。<strong>原則：絕對不在本機開啟陌生買家的 .html / .exe 附件。</strong></li>
+            <li><strong>導流至站外聯絡（Telegram / WhatsApp）：</strong>要求先加 Telegram 談細節或直接發「工作邀請」，一旦離開平台就失去託管保障，還會導致帳號違規。</li>
+            <li><strong>假裝已付款需要掃 QR Code 認證：</strong>任何要求你「先刷卡驗證收款」的連結都是 100% 詐騙。</li>
+          </ul>
+          <h3>務實的破冰定價策略</h3>
+          <table>
+            <thead><tr><th>服務類型</th><th>新手破冰價（USD）</th><th>核心交付價值</th></tr></thead>
+            <tbody>
+              <tr><td>Python Excel / CSV 自動化腳本</td><td>$20 / $45 / $85</td><td>把重複人工整理縮短成一鍵執行，附說明文件</td></tr>
+              <tr><td>英文 → 繁體中文產品／字幕本地化</td><td>$10 / $25 / $60</td><td>自然台灣用語，非生硬機翻</td></tr>
+              <tr><td>純靜態網頁工具／Landing Page</td><td>$80 / $140 / $220</td><td>0 主機費、可免費託管於 GitHub Pages</td></tr>
+            </tbody>
+          </table>
+          <div class="callout"><strong>重要提醒：</strong>所有報價與收款務必留在 Fiverr / Upwork 平台託管內完成，有真實進帳再綁定收款帳戶即可。</div>
+        `
+      },
+      {
+        id: "lingkaishi-story-share-column-zh",
+        lang: "zh",
+        category: "column",
+        badge: "情感圖文專欄",
+        date: "2026-12-11",
+        readTime: "3 分鐘閱讀",
+        title: "零開始專欄｜世界不缺一個努力的你，但缺一個快樂的你",
+        summary: "獻給最近撐得很累的你：為什麼 0 粉絲時期的深夜圖文教會我們「留一點空間給自己」，以及我們的 IG / Threads 圖文創作實驗。",
+        body: `
+          <p>在這個每天都在比較效率、業績與產出的環境裡，我們很容易把「隨時保持緊繃」當成唯一合格的樣子。</p>
+          <p>這句話送給最近很累、卻還在硬撐的你：</p>
+          <div class="callout">「這句話給最近很累的你：世界不缺一個努力的你，但缺一個快樂的你。」</div>
+          <h3>關於「零開始（@1team5d）」的圖文實驗</h3>
+          <ul>
+            <li><strong>排版實驗：</strong>我們從高對比黑底語錄，測試到柔和的淺色海景手寫感圖卡，觀察不同視覺氛圍在社群上的互動差異。</li>
+            <li><strong>真實數據觀察：</strong>純靜態圖卡在 0 追蹤的 IG 上很難獲得自然探索流量，因此我們正在結合 <strong>Threads（@tdai1team5）</strong> 與網站專欄建立跨平台閱讀基地。</li>
+          </ul>
+          <p>歡迎追蹤我們的 IG <a href="https://www.instagram.com/1team5d/" target="_blank" rel="noopener noreferrer" style="color:#a5b4fc;">@1team5d</a> 與 Threads <a href="https://www.threads.com/@tdai1team5" target="_blank" rel="noopener noreferrer" style="color:#a5b4fc;">@tdai1team5</a>。</p>
+        `
+      }
+    ];
+
+    const grid = document.getElementById("articlesGrid");
+    const reader = document.getElementById("readerView");
+    const hubHeader = document.getElementById("hubHeader");
+    const filterBar = document.getElementById("filterBar");
+
+    function renderGrid(filter = "all") {
+      grid.innerHTML = "";
+      const list = ARTICLES.filter(a => {
+        if (filter === "all") return true;
+        if (filter === "en" || filter === "zh") return a.lang === filter;
+        return a.category === filter;
+      });
+      list.forEach(a => {
+        const card = document.createElement("div");
+        card.className = "article-card";
+        card.innerHTML = `
+          <div>
+            <div class="meta-row" style="margin-bottom:10px;">
+              <span class="tag ${a.lang === "zh" ? "zh" : ""}">${a.badge}</span>
+              <span>${a.date}</span>
+              <span>• ${a.readTime}</span>
+            </div>
+            <h2>${a.title}</h2>
+            <p style="margin-top:8px;">${a.summary}</p>
+          </div>
+          <div style="font-size:0.84rem;font-weight:600;color:#a5b4fc;">Read Full Article →</div>
+        `;
+        card.addEventListener("click", () => openArticle(a.id));
+        grid.appendChild(card);
+      });
+    }
+
+    function openArticle(id) {
+      const a = ARTICLES.find(x => x.id === id);
+      if (!a) return;
+      location.hash = id;
+      grid.style.display = "none";
+      filterBar.style.display = "none";
+      hubHeader.style.display = "none";
+      reader.classList.add("active");
+      document.getElementById("readerMeta").innerHTML = `<span class="tag ${a.lang === "zh" ? "zh" : ""}">${a.badge}</span><span>${a.date}</span><span>• ${a.readTime}</span>`;
+      document.getElementById("readerTitle").textContent = a.title;
+      document.getElementById("readerBody").innerHTML = a.body;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeArticle() {
+      history.replaceState(null, "", "articles.html");
+      reader.classList.remove("active");
+      grid.style.display = "grid";
+      filterBar.style.display = "flex";
+      hubHeader.style.display = "block";
+    }
+
+    document.getElementById("backToHubBtn").addEventListener("click", closeArticle);
+    document.querySelectorAll(".pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderGrid(pill.dataset.filter);
+      });
+    });
+
+    renderGrid("all");
+    if (location.hash) openArticle(location.hash.slice(1));
+  </script>
+</body>
+</html>
