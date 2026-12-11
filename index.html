@@ -180,6 +180,24 @@
       align-items: center;
       gap: 20px;
     }
+    .inv-paper {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 28px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .inv-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    .inv-table th { text-align: left; border-bottom: 2px solid #e2e8f0; padding: 8px 6px; font-size: 0.78rem; text-transform: uppercase; color: #64748b; }
+    .inv-table td { border-bottom: 1px solid #f1f5f9; padding: 9px 6px; }
+    .inv-item-row { display: grid; grid-template-columns: 1fr 64px 90px 32px; gap: 6px; margin-bottom: 6px; align-items: center; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #invoicePaper, #invoicePaper * { visibility: visible !important; }
+      #invoicePaper { position: fixed; left: 0; top: 0; width: 100%; box-shadow: none !important; padding: 24px !important; }
+    }
   </style>
 </head>
 <body>
@@ -187,7 +205,7 @@
     <header>
       <div class="brand">
         <span>⚡ ZeroSub Lab</span>
-        <span class="badge">4 Free Tools • No Watermark • 100% Local</span>
+        <span class="badge">5 Free Tools • No Watermark • 100% Local</span>
       </div>
       <a href="#pro-kit" class="btn btn-ghost">Hire / Custom Build →</a>
     </header>
@@ -197,6 +215,7 @@
       <button class="nav-pill" data-tool="toolResizer">🖼️ Batch Image Resizer &amp; WebP</button>
       <button class="nav-pill" data-tool="toolYT">📺 YouTube Thumbnail &amp; Title Preview</button>
       <button class="nav-pill" data-tool="toolRepurpose">⚡ 1-to-5 Content Repurposer</button>
+      <button class="nav-pill" data-tool="toolInvoice">🧾 Invoice &amp; Quote PDF</button>
     </nav>
 
     <!-- TOOL 1: Screenshot & Quote Card Studio -->
@@ -436,12 +455,63 @@
       </div>
     </section>
 
+    <!-- TOOL 5: Freelance Invoice & Quote PDF Generator -->
+    <section id="toolInvoice" class="tool-section">
+      <div class="grid">
+        <div class="card">
+          <h2><span>🧾 Invoice &amp; Quote PDF Generator</span></h2>
+          <div class="row">
+            <div>
+              <label for="invType">Document Type</label>
+              <select id="invType">
+                <option value="INVOICE">INVOICE</option>
+                <option value="QUOTE">PROJECT QUOTE</option>
+              </select>
+            </div>
+            <div>
+              <label for="invCurrency">Currency</label>
+              <select id="invCurrency">
+                <option value="$">USD ($)</option>
+                <option value="NT$">TWD (NT$)</option>
+                <option value="€">EUR (€)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div><label for="invNumber">Document #</label><input id="invNumber" type="text" value="INV-2026-001" /></div>
+            <div><label for="invDate">Issue Date</label><input id="invDate" type="text" value="2026-12-11" /></div>
+          </div>
+          <div class="row">
+            <div><label for="invFrom">From (Your Name / Studio)</label><input id="invFrom" type="text" value="ZeroSub Lab • Alex Lin" /></div>
+            <div><label for="invTo">Bill To (Client)</label><input id="invTo" type="text" value="Acme Studio" /></div>
+          </div>
+          <label>Line Items</label>
+          <div id="invItemsContainer"></div>
+          <button class="btn btn-ghost" id="invAddItemBtn" type="button" style="margin-bottom:10px;padding:6px 12px;font-size:0.82rem;">+ Add Line Item</button>
+          <div class="row">
+            <div><label for="invTax">Tax %</label><input id="invTax" type="number" min="0" max="50" value="0" /></div>
+            <div><label for="invDue">Payment Terms / Due</label><input id="invDue" type="text" value="Net 7 Days • PayPal / Escrow" /></div>
+          </div>
+          <label for="invNotes">Notes</label>
+          <textarea id="invNotes" style="min-height:60px;">Thank you for your business! Source files &amp; documentation included upon completion.</textarea>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="btn" id="invPrintBtn" type="button">🖨️ Print / Save PDF</button>
+            <button class="btn btn-ghost" id="invCopyBtn" type="button">📋 Copy Summary</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2><span>Live Print-Ready Preview</span></h2>
+          <div id="invoicePaper" class="inv-paper"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="pro-banner" id="pro-kit">
       <div>
         <span class="badge">Available for Commissions • 48–72h Delivery</span>
         <h2 style="font-size:1.35rem;margin-top:8px;">Need Custom Automation, a Fast Web Tool, or ComfyUI Workflow?</h2>
         <p style="color:var(--muted);font-size:0.9rem;margin-top:4px;">
-          Built by the creator of these 4 live browser tools — Python data scripts ($60+), zero-hosting landing pages ($100+), &amp; local AI workflows ($80+).
+          Built by the creator of these 5 live browser tools — Python data scripts ($20+), zero-hosting landing pages ($80+), &amp; EN→ZH localization ($10+).
         </p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -734,6 +804,110 @@
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "zerosub_schedule.csv"; a.click();
     });
+
+    // ---------------- TOOL 5: INVOICE & QUOTE PDF GENERATOR ----------------
+    const invItems = [
+      { desc: "Custom Python CSV/Excel Automation Script", qty: 1, price: 45 },
+      { desc: "Documentation & Usage Guide", qty: 1, price: 15 }
+    ];
+    const escHtml = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    function renderInvoiceItemsEditor() {
+      const box = document.getElementById("invItemsContainer");
+      box.innerHTML = "";
+      invItems.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "inv-item-row";
+        row.innerHTML = `
+          <input type="text" data-idx="${idx}" data-field="desc" value="${escHtml(item.desc)}" placeholder="Description" />
+          <input type="number" min="1" data-idx="${idx}" data-field="qty" value="${item.qty}" />
+          <input type="number" min="0" step="0.01" data-idx="${idx}" data-field="price" value="${item.price}" />
+          <button type="button" class="btn btn-ghost" data-remove="${idx}" style="padding:6px 0;text-align:center;">✕</button>
+        `;
+        box.appendChild(row);
+      });
+      box.querySelectorAll("input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const i = Number(inp.dataset.idx);
+          const f = inp.dataset.field;
+          invItems[i][f] = f === "desc" ? inp.value : Number(inp.value || 0);
+          renderInvoicePaper();
+        });
+      });
+      box.querySelectorAll("button[data-remove]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (invItems.length > 1) {
+            invItems.splice(Number(btn.dataset.remove), 1);
+            renderInvoiceItemsEditor();
+            renderInvoicePaper();
+          }
+        });
+      });
+    }
+    function renderInvoicePaper() {
+      const cur = document.getElementById("invCurrency").value;
+      const taxPct = Math.max(0, Number(document.getElementById("invTax").value || 0));
+      const subtotal = invItems.reduce((s, x) => s + (x.qty * x.price), 0);
+      const tax = subtotal * (taxPct / 100);
+      const total = subtotal + tax;
+      const fmt = n => `${cur}${n.toFixed(cur === "NT$" ? 0 : 2)}`;
+      const rows = invItems.map(it => `
+        <tr>
+          <td>${escHtml(it.desc)}</td>
+          <td style="text-align:right;">${it.qty}</td>
+          <td style="text-align:right;">${fmt(it.price)}</td>
+          <td style="text-align:right;font-weight:600;">${fmt(it.qty * it.price)}</td>
+        </tr>
+      `).join("");
+      document.getElementById("invoicePaper").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:14px;">
+          <div>
+            <div style="font-size:1.45rem;font-weight:800;letter-spacing:0.04em;">${escHtml(document.getElementById("invType").value)}</div>
+            <div style="color:#475569;margin-top:2px;">#${escHtml(document.getElementById("invNumber").value)}</div>
+          </div>
+          <div style="text-align:right;color:#475569;">
+            <div><strong>Date:</strong> ${escHtml(document.getElementById("invDate").value)}</div>
+            <div><strong>Terms:</strong> ${escHtml(document.getElementById("invDue").value)}</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+          <div><div style="font-size:0.75rem;color:#64748b;text-transform:uppercase;">From</div><strong>${escHtml(document.getElementById("invFrom").value)}</strong></div>
+          <div><div style="font-size:0.75rem;color:#64748b;text-transform:uppercase;">Bill To</div><strong>${escHtml(document.getElementById("invTo").value)}</strong></div>
+        </div>
+        <table class="inv-table">
+          <thead><tr><th>Description</th><th style="text-align:right;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div style="display:flex;justify-content:flex-end;">
+          <div style="min-width:200px;">
+            <div style="display:flex;justify-content:space-between;padding:4px 0;"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0;"><span>Tax (${taxPct}%)</span><span>${fmt(tax)}</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid #0f172a;font-size:1.05rem;font-weight:800;"><span>Total</span><span>${fmt(total)}</span></div>
+          </div>
+        </div>
+        <div style="margin-top:18px;padding-top:12px;border-top:1px solid #e2e8f0;color:#475569;font-size:0.82rem;">${escHtml(document.getElementById("invNotes").value)}</div>
+      `;
+    }
+    ["invType", "invCurrency", "invNumber", "invDate", "invFrom", "invTo", "invTax", "invDue", "invNotes"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderInvoicePaper);
+    });
+    document.getElementById("invAddItemBtn").addEventListener("click", () => {
+      invItems.push({ desc: "Additional Deliverable", qty: 1, price: 25 });
+      renderInvoiceItemsEditor();
+      renderInvoicePaper();
+    });
+    document.getElementById("invPrintBtn").addEventListener("click", () => window.print());
+    document.getElementById("invCopyBtn").addEventListener("click", async () => {
+      const cur = document.getElementById("invCurrency").value;
+      const taxPct = Math.max(0, Number(document.getElementById("invTax").value || 0));
+      const total = invItems.reduce((s, x) => s + x.qty * x.price, 0) * (1 + taxPct / 100);
+      const summary = `${document.getElementById("invType").value} #${document.getElementById("invNumber").value} | From: ${document.getElementById("invFrom").value} | To: ${document.getElementById("invTo").value} | Total: ${cur}${total.toFixed(cur === "NT$" ? 0 : 2)}`;
+      await navigator.clipboard.writeText(summary);
+      const btn = document.getElementById("invCopyBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "📋 Copy Summary"), 1400);
+    });
+    renderInvoiceItemsEditor();
+    renderInvoicePaper();
   </script>
 </body>
 </html>
